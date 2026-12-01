@@ -135,9 +135,9 @@ p{margin:0 0 14px}
 .essay::after{content:"";display:block;clear:both}
 .essay .sec{margin-top:32px}
 .stigma{font-style:italic;font-weight:normal;font-size:19px;margin:28px 0 12px;text-align:left}
-.aziz{float:left;width:280px;margin:6px 28px 14px 0}
-.aziz img{-webkit-mask-image:radial-gradient(ellipse at center,#000 55%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 55%,transparent 75%)}
-.aziz figcaption{font-style:italic;font-size:19px;margin-top:6px}
+.aziz{float:left;width:210px;margin:6px 28px 14px 0}
+.aziz img{width:100%;-webkit-mask-image:radial-gradient(ellipse at center,#000 50%,transparent 72%);mask-image:radial-gradient(ellipse at center,#000 50%,transparent 72%)}
+.aziz figcaption{font-style:italic;font-size:19px;margin-top:6px;text-align:center}
 .works{list-style:none;padding:0;margin:0;font-size:14px;line-height:1.5;text-align:left}
 .works li{margin:0 0 12px;overflow-wrap:anywhere}
 
@@ -164,7 +164,7 @@ p{margin:0 0 14px}
   .nav{gap:18px;font-size:11px;padding-top:12px;padding-bottom:12px}
   .block{padding-top:56px}
   .hero-copy p:not(.kicker),.feature p:not(.meta),.story p:not(.meta),.research p,.essay{text-align:left}
-  .aziz{float:none;width:auto;max-width:280px;margin:18px auto}
+  .aziz{float:none;width:auto;max-width:210px;margin:18px auto}
   .gallery{gap:8px}
   .mission-in{padding-top:44px;padding-bottom:44px}
   .breaking{margin-top:56px}
