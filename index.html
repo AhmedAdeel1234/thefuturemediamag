@@ -81,6 +81,34 @@
       </article>
     </div>
   </div>
+
+  <div class="reel" aria-roledescription="carousel" aria-label="Short films">
+    <div class="reel-head">
+      <p class="kicker">Now Showing &mdash; Short Films</p>
+      <p class="reel-count" aria-live="polite"><span class="reel-n">1</span> / 3</p>
+    </div>
+    <div class="reel-track">
+      <figure class="reel-slide is-active" aria-roledescription="slide" aria-label="1 of 3">
+        <div class="reel-frame"><video controls playsinline preload="metadata" poster="videos/gojo-entrance.jpg"><source src="videos/gojo-entrance.mp4" type="video/mp4"></video></div>
+        <figcaption>Short Film: Gojo Entrance</figcaption>
+      </figure>
+      <figure class="reel-slide" aria-roledescription="slide" aria-label="2 of 3" hidden>
+        <div class="reel-frame"><video controls playsinline preload="none" poster="videos/persona5-joker.jpg"><source src="videos/persona5-joker.mp4" type="video/mp4"></video></div>
+        <figcaption>Short Film: Persona 5 Joker</figcaption>
+      </figure>
+      <figure class="reel-slide" aria-roledescription="slide" aria-label="3 of 3" hidden>
+        <div class="reel-frame"><video controls playsinline preload="none" poster="videos/dune-cinematic.jpg"><source src="videos/dune-cinematic.mp4" type="video/mp4"></video></div>
+        <figcaption>Short Film: Dune Cinematic</figcaption>
+      </figure>
+      <button class="reel-btn prev" type="button" aria-label="Previous video">&larr;</button>
+      <button class="reel-btn next" type="button" aria-label="Next video">&rarr;</button>
+    </div>
+    <div class="reel-dots" role="group" aria-label="Choose video">
+      <button type="button" aria-label="Video 1: Gojo Entrance" aria-current="true"></button>
+      <button type="button" aria-label="Video 2: Persona 5 Joker"></button>
+      <button type="button" aria-label="Video 3: Dune Cinematic"></button>
+    </div>
+  </div>
 </section>
 
 <section class="wrap block" id="projects">
@@ -205,5 +233,34 @@
     <p class="small">&copy; Ahmed Adeel</p>
   </div>
 </footer>
+<script>
+document.querySelectorAll('.reel').forEach(function (reel) {
+  var slides = reel.querySelectorAll('.reel-slide');
+  var dots = reel.querySelectorAll('.reel-dots button');
+  var num = reel.querySelector('.reel-n');
+  var i = 0;
+  function go(n) {
+    var cur = slides[i].querySelector('video');
+    cur.pause();
+    slides[i].hidden = true; slides[i].classList.remove('is-active'); dots[i].removeAttribute('aria-current');
+    i = (n + slides.length) % slides.length;
+    slides[i].hidden = false; slides[i].classList.add('is-active'); dots[i].setAttribute('aria-current', 'true');
+    var v = slides[i].querySelector('video');
+    if (v.preload === 'none') v.preload = 'metadata';
+    num.textContent = i + 1;
+  }
+  reel.querySelector('.prev').addEventListener('click', function () { go(i - 1); });
+  reel.querySelector('.next').addEventListener('click', function () { go(i + 1); });
+  dots.forEach(function (d, n) { d.addEventListener('click', function () { go(n); }); });
+  reel.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'VIDEO') return;
+    if (e.key === 'ArrowLeft') go(i - 1);
+    if (e.key === 'ArrowRight') go(i + 1);
+  });
+  slides.forEach(function (s) {
+    s.querySelector('video').addEventListener('ended', function () { go(i + 1); });
+  });
+});
+</script>
 </body>
 </html>
