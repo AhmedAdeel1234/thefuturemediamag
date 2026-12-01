@@ -70,6 +70,8 @@ p{margin:0 0 14px}
 .threads{display:grid;gap:18px}
 .card{background:rgba(255,255,255,.55);border:1px solid var(--line);padding:22px 24px}
 .card h3{font-family:var(--maven);font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
+.card .social{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-transform:none}
+.card .social:hover{background:var(--yellow);text-decoration-color:var(--ink)}
 .card ul{margin:0;padding-left:20px}
 .card li{margin:4px 0}
 .arrow{text-align:center;font-size:34px;line-height:1}
